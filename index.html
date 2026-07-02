@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sterlinghorizon | Premium & Classic</title>
+    <meta
+      name="description"
+      content="Sterlinghorizon presents a premium, classic digital experience with timeless elegance and refined modern presence."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0f14;
+        --bg-soft: #121923;
+        --panel: rgba(255, 255, 255, 0.06);
+        --text: #f8f3e8;
+        --muted: #b8b0a0;
+        --accent: #d4a24f;
+        --accent-strong: #f0c36d;
+        --accent-soft: #7d5b2f;
+        --border: rgba(212, 162, 79, 0.24);
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(212, 162, 79, 0.16), transparent 25%),
+          linear-gradient(120deg, var(--bg) 0%, #111720 45%, #0b1016 100%);
+        line-height: 1.65;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; display: block; }
+
+      .container {
+        width: min(1160px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(14px);
+        background: rgba(11, 15, 20, 0.75);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 0;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-size: 0.92rem;
+      }
+
+      .brand-mark {
+        display: inline-grid;
+        place-items: center;
+        width: 2.4rem;
+        height: 2.4rem;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+        color: #141515;
+        font-weight: 800;
+        font-family: "Cormorant Garamond", Georgia, serif;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.2rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav-links a:hover { color: var(--text); }
+
+      .hero {
+        padding: 5rem 0 4rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.6rem 0.95rem;
+        border-radius: 999px;
+        border: 1px solid rgba(212, 162, 79, 0.2);
+        color: var(--accent-strong);
+        background: rgba(212, 162, 79, 0.09);
+        font-size: 0.88rem;
+        margin-bottom: 1rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      h1, .section-title {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        letter-spacing: -0.02em;
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 4.8vw, 4.1rem);
+        line-height: 1.02;
+        margin: 0 0 0.9rem;
+      }
+
+      .hero p {
+        font-size: 1.04rem;
+        color: var(--muted);
+        max-width: 640px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1.6rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.95rem 1.2rem;
+        border-radius: 999px;
+        font-weight: 600;
+        transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      }
+
+      .btn:hover { transform: translateY(-2px); }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+        color: #11151b;
+        box-shadow: 0 12px 28px rgba(212, 162, 79, 0.22);
+      }
+
+      .btn-secondary {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .hero-card {
+        padding: 1.2rem;
+        border-radius: 1.35rem;
+        background: linear-gradient(145deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+      }
+
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .stat-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.45rem 0.74rem;
+        border-radius: 999px;
+        background: rgba(212, 162, 79, 0.14);
+        color: #f5d59a;
+        font-size: 0.86rem;
+      }
+
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+      }
+
+      .metric {
+        display: grid;
+        gap: 0.35rem;
+        padding: 1rem;
+        border-radius: 1rem;
+        background: rgba(7, 10, 15, 0.55);
+        border: 1px solid rgba(255,255,255,0.07);
+      }
+
+      .metric strong {
+        font-size: 1.25rem;
+        color: var(--accent-strong);
+      }
+
+      .section {
+        padding: 2rem 0 4rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+        margin-bottom: 0.55rem;
+      }
+
+      .section-copy { color: var(--muted); max-width: 720px; }
+
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-top: 1.4rem;
+      }
+
+      .panel, .card, .cta-box {
+        border: 1px solid var(--border);
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+
+      .panel {
+        padding: 1.25rem;
+        border-radius: 1.2rem;
+      }
+
+      .panel ul { padding-left: 1rem; color: var(--muted); }
+      .panel li { margin-bottom: 0.6rem; }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-top: 1.6rem;
+      }
+
+      .card {
+        padding: 1.25rem;
+        border-radius: 1.1rem;
+      }
+
+      .card h3 { margin: 0.3rem 0 0.5rem; font-size: 1.08rem; }
+      .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+      .highlight {
+        color: var(--accent-strong);
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .cta {
+        padding: 2rem 0 4rem;
+      }
+
+      .cta-box {
+        padding: 2rem;
+        border-radius: 1.4rem;
+        background: linear-gradient(135deg, rgba(212,162,79,0.14), rgba(255,255,255,0.04));
+        display: grid;
+        gap: 1rem;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 0.8rem;
+      }
+
+      .form-row input {
+        width: 100%;
+        padding: 0.95rem 1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,0.14);
+        background: rgba(4, 7, 10, 0.65);
+        color: var(--text);
+        outline: none;
+      }
+
+      .form-row input::placeholder { color: #8f887a; }
+
+      .footer {
+        padding: 1.25rem 0 2rem;
+        color: #8b857b;
+        font-size: 0.95rem;
+        border-top: 1px solid rgba(255,255,255,0.08);
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid,
+        .split,
+        .cards-grid,
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .nav-links { display: none; }
+        .hero { padding-top: 3rem; }
+        .cta-box { padding: 1.25rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="#" class="brand">
+          <span class="brand-mark">S</span>
+          Sterlinghorizon
+        </a>
+        <nav class="nav-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">✦ Timeless luxury, modern clarity</div>
+            <h1>A refined digital presence for brands that value legacy and distinction.</h1>
+            <p>
+              Sterlinghorizon creates elegant, premium web experiences that feel classic at heart and polished for today.
+              We shape thoughtful design, strong storytelling, and memorable first impressions with confidence.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">Schedule a consultation</a>
+              <a href="#services" class="btn btn-secondary">View our approach</a>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="card-top">
+              <span>Launch readiness</span>
+              <span class="stat-pill">★ Premium standard</span>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric">
+                <strong>100%</strong>
+                <span>Custom-crafted</span>
+              </div>
+              <div class="metric">
+                <strong>24/7</strong>
+                <span>Dedicated support</span>
+              </div>
+              <div class="metric">
+                <strong>3x</strong>
+                <span>Faster launches</span>
+              </div>
+              <div class="metric">
+                <strong>Elite</strong>
+                <span>Visual standards</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container">
+          <h2 class="section-title">Crafted with elegance, built for lasting impact.</h2>
+          <p class="section-copy">
+            Our work blends timeless composition with modern functionality so every experience feels elevated, intuitive, and quietly powerful.
+          </p>
+
+          <div class="split">
+            <div class="panel">
+              <div class="highlight">Vision</div>
+              <ul>
+                <li>Confident brand positioning with richer storytelling</li>
+                <li>Thoughtful user journeys that feel effortless</li>
+                <li>A clear, premium direction for growth</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <div class="highlight">Execution</div>
+              <ul>
+                <li>Refined layouts and classic visual balance</li>
+                <li>Responsive design with polished performance</li>
+                <li>Seamless support from first concept to launch</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="services">
+        <div class="container">
+          <h2 class="section-title">Luxury-level services for modern growth.</h2>
+          <p class="section-copy">
+            A classic approach to digital presence that feels distinguished, relevant, and enduring.
+          </p>
+
+          <div class="cards-grid">
+            <article class="card">
+              <div class="highlight">Brand Identity</div>
+              <h3>Timeless expression</h3>
+              <p>Create a visual language that feels elegant from the very first impression.</p>
+            </article>
+            <article class="card">
+              <div class="highlight">Web Presence</div>
+              <h3>Premium landing pages</h3>
+              <p>Launch polished websites that guide audiences with clarity and confidence.</p>
+            </article>
+            <article class="card">
+              <div class="highlight">Growth Strategy</div>
+              <h3>Measured momentum</h3>
+              <p>Build a brand experience that attracts attention and sustains trust.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" id="contact">
+        <div class="container">
+          <div class="cta-box">
+            <h2 class="section-title" style="margin-bottom: 0;">Let us shape something exceptional.</h2>
+            <p class="section-copy" style="margin: 0;">
+              Begin your next chapter with a timeless digital presence designed for prestige and performance.
+            </p>
+            <form class="form-row" action="mailto:hello@sterlinghorizon.com" method="post" enctype="text/plain">
+              <input type="text" name="name" placeholder="Your name" required />
+              <input type="email" name="email" placeholder="Your email" required />
+              <button class="btn btn-primary" type="submit">Get started</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        © <span id="year"></span> Sterlinghorizon. All rights reserved.
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
